@@ -10,6 +10,14 @@ jobs:
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: 17}
       - run: npm install
+      - run: npm install sql.js@1.10.3
+      - run: |
+          mkdir -p www
+          f=$(find . -name index.html -not -path "./node_modules/*" -not -path "./www/*" | head -1)
+          echo "index.html bulundu: $f"
+          cp "$f" www/index.html
+          cp node_modules/sql.js/dist/sql-wasm.js node_modules/sql.js/dist/sql-wasm.wasm www/
+          ls -la www
       - run: npx cap add android
       - run: npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
